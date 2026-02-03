@@ -17,19 +17,18 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: 12vh;
+      padding-top: 10vh;
       background: linear-gradient(135deg, #fff0f3, #ffe0e6);
       font-family: 'Georgia', serif;
       overflow: hidden;
       user-select: none;
     }
 
-    /* Floating hearts background */
+    /* Floating hearts */
     .heart {
       position: fixed;
       color: #ff6b8a;
       opacity: 0.15;
-      font-size: 2rem;
       animation: floatUp 6s ease-in infinite;
       pointer-events: none;
       z-index: 0;
@@ -48,9 +47,9 @@
     }
 
     h1 {
-      font-size: 3rem;
+      font-size: 3.2rem;
       color: #d63a5e;
-      margin-bottom: 2.5rem;
+      margin-bottom: 3rem;
       text-shadow: 1px 1px 2px rgba(214, 58, 94, 0.2);
     }
 
@@ -58,111 +57,152 @@
     #yes-btn {
       display: block;
       margin: 0 auto 2rem;
-      width: 180px;
-      height: 180px;
-      font-size: 2.5rem;
+      width: 220px;
+      height: 220px;
+      font-size: 3rem;
       font-family: 'Georgia', serif;
       background: linear-gradient(135deg, #ff4d6d, #ff6b8a);
       color: white;
       border: none;
       border-radius: 50%;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(255, 77, 109, 0.4);
+      box-shadow: 0 6px 30px rgba(255, 77, 109, 0.45);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
     #yes-btn:hover {
       transform: scale(1.08);
-      box-shadow: 0 6px 28px rgba(255, 77, 109, 0.5);
+      box-shadow: 0 8px 40px rgba(255, 77, 109, 0.55);
     }
 
     #yes-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     /* No button */
     #no-btn {
       position: fixed;
-      width: 100px;
-      height: 100px;
-      font-size: 1.4rem;
+      width: 140px;
+      height: 140px;
+      font-size: 1.8rem;
       font-family: 'Georgia', serif;
       background: linear-gradient(135deg, #ffb3c1, #ff9aaf);
       color: #fff;
       border: none;
       border-radius: 50%;
       cursor: pointer;
-      box-shadow: 0 3px 12px rgba(255, 154, 175, 0.4);
-      transition: background 0.2s;
+      box-shadow: 0 4px 18px rgba(255, 154, 175, 0.45);
+      transition: transform 0.15s;
       z-index: 1;
     }
 
     #no-btn:hover {
-      background: linear-gradient(135deg, #ffa0b5, #ff85a0);
+      transform: scale(1.05);
     }
 
-    /* Yes screen (hidden initially) */
+    /* Yes screen */
     #yes-screen {
       display: none;
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #fff0f3, #ffe0e6);
+      background: linear-gradient(135deg, #1a0a2e, #16213e);
       z-index: 100;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      animation: fadeIn 0.4s ease;
     }
 
     #yes-screen.show {
       display: flex;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
     #yes-screen h1 {
       font-size: 3.5rem;
-      margin-bottom: 1rem;
+      color: #fff;
+      margin-bottom: 0.5rem;
+      z-index: 2;
+      position: relative;
     }
 
     #yes-screen p {
-      font-size: 1.4rem;
-      color: #d63a5e;
+      font-size: 1.3rem;
+      color: #ffb3c1;
+      margin-bottom: 2rem;
+      z-index: 2;
+      position: relative;
     }
 
-    .confetti {
+    /* Kiwi bird container */
+    #kiwi-container {
+      z-index: 2;
+      position: relative;
+      width: 260px;
+      height: 260px;
+    }
+
+    #kiwi-container svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Fireworks canvas sits behind the text/kiwi */
+    #fireworks-canvas {
       position: fixed;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      z-index: 101;
+      inset: 0;
+      z-index: 1;
       pointer-events: none;
-      animation: confettiFall 3s ease-in forwards;
-    }
-
-    @keyframes confettiFall {
-      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
   <div class="content">
-    <h1>Will you be my Valentine? &#10084;&#65039;</h1>
+    <h1>Will you be my Valentine Julie? &#10084;&#65039;</h1>
     <button id="yes-btn">Yes!</button>
   </div>
 
   <button id="no-btn">No</button>
 
-  <!-- Shown when Yes is clicked -->
+  <!-- Yes screen -->
   <div id="yes-screen">
-    <h1>Yay! &#10084;&#65039;</h1>
-    <p>I can't wait to spend Valentine's Day with you.</p>
+    <canvas id="fireworks-canvas"></canvas>
+    <h1>Yay Julie! &#10084;&#65039;</h1>
+    <p>Of course you're my Valentine!</p>
+    <!-- SVG Kiwi Bird -->
+    <div id="kiwi-container">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shadow -->
+        <ellipse cx="100" cy="185" rx="55" ry="8" fill="rgba(0,0,0,0.2)" />
+        <!-- Body -->
+        <ellipse cx="100" cy="120" rx="58" ry="52" fill="#6b3a2a" />
+        <!-- Feather texture lines -->
+        <ellipse cx="80" cy="105" rx="30" ry="25" fill="#7a4535" opacity="0.6" />
+        <ellipse cx="115" cy="115" rx="25" ry="22" fill="#7a4535" opacity="0.5" />
+        <ellipse cx="95" cy="135" rx="28" ry="18" fill="#7a4535" opacity="0.5" />
+        <!-- Head -->
+        <circle cx="100" cy="68" r="28" fill="#6b3a2a" />
+        <!-- Head feather highlight -->
+        <circle cx="95" cy="62" r="14" fill="#7a4535" opacity="0.6" />
+        <!-- Eye -->
+        <circle cx="112" cy="64" r="5" fill="#1a1a1a" />
+        <circle cx="113.5" cy="62.5" r="2" fill="#fff" />
+        <!-- Long beak -->
+        <polygon points="138,68 175,60 138,72" fill="#c4956a" />
+        <!-- Beak tip detail -->
+        <polygon points="170,60 175,60 172,62" fill="#a87a50" />
+        <!-- Nostrils on beak -->
+        <circle cx="155" cy="65" r="1.2" fill="#a87a50" />
+        <!-- Legs -->
+        <rect x="82" y="168" width="6" height="18" rx="3" fill="#c4956a" />
+        <rect x="112" y="168" width="6" height="18" rx="3" fill="#c4956a" />
+        <!-- Feet -->
+        <ellipse cx="85" cy="186" rx="9" ry="3" fill="#c4956a" />
+        <ellipse cx="115" cy="186" rx="9" ry="3" fill="#c4956a" />
+        <!-- Tiny tail feathers -->
+        <ellipse cx="50" cy="125" rx="10" ry="6" fill="#5a2e1e" transform="rotate(-20 50 125)" />
+      </svg>
+    </div>
   </div>
 
   <script>
@@ -182,49 +222,110 @@
 
     // --- No button dodge logic ---
     const noBtn = document.getElementById('no-btn');
-    const DODGE_RADIUS = 120; // px — how close the cursor must get to trigger a dodge
+    const DODGE_RADIUS = 140;
 
-    // Place "No" button at a random starting position
     function placeRandom(el) {
-      const margin = 60;
+      const margin = 80;
       el.style.left = (margin + Math.random() * (window.innerWidth  - margin * 2 - el.offsetWidth))  + 'px';
       el.style.top  = (margin + Math.random() * (window.innerHeight - margin * 2 - el.offsetHeight)) + 'px';
     }
 
-    // Wait for layout, then set initial position
     requestAnimationFrame(() => placeRandom(noBtn));
 
     document.addEventListener('mousemove', (e) => {
       const rect = noBtn.getBoundingClientRect();
-      const btnCenterX = rect.left + rect.width  / 2;
-      const btnCenterY = rect.top  + rect.height / 2;
-      const dist = Math.hypot(e.clientX - btnCenterX, e.clientY - btnCenterY);
-
-      if (dist < DODGE_RADIUS) {
+      const cx = rect.left + rect.width  / 2;
+      const cy = rect.top  + rect.height / 2;
+      if (Math.hypot(e.clientX - cx, e.clientY - cy) < DODGE_RADIUS) {
         placeRandom(noBtn);
       }
     });
 
-    // --- Yes button ---
+    // --- Yes button -> fireworks ---
     document.getElementById('yes-btn').addEventListener('click', () => {
       document.getElementById('yes-screen').classList.add('show');
-      launchConfetti();
+      startFireworks();
     });
 
-    // --- Confetti burst ---
-    function launchConfetti() {
-      const colors = ['#ff4d6d', '#ff9aaf', '#ffcdd5', '#fff', '#d63a5e', '#ffd700'];
-      for (let i = 0; i < 80; i++) {
-        const c = document.createElement('div');
-        c.classList.add('confetti');
-        c.style.left = Math.random() * 100 + 'vw';
-        c.style.background = colors[Math.floor(Math.random() * colors.length)];
-        c.style.animationDelay = (Math.random() * 0.5) + 's';
-        c.style.animationDuration = (2 + Math.random() * 2) + 's';
-        c.style.width = (6 + Math.random() * 8) + 'px';
-        c.style.height = c.style.width;
-        document.body.appendChild(c);
+    // --- Fireworks (canvas) ---
+    function startFireworks() {
+      const canvas = document.getElementById('fireworks-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
       }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const particles = [];
+      const COLORS = [
+        '#ff4d6d', '#ff6b8a', '#ffd700', '#fff', '#ff9aaf',
+        '#00d4ff', '#a855f7', '#f43f5e', '#fb923c', '#22c55e'
+      ];
+
+      class Particle {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.color = color;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1 + Math.random() * 3.5;
+          this.vx = Math.cos(angle) * speed;
+          this.vy = Math.sin(angle) * speed;
+          this.alpha = 1;
+          this.decay = 0.008 + Math.random() * 0.012;
+          this.size = 2 + Math.random() * 3;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vy += 0.04; // gravity
+          this.alpha -= this.decay;
+        }
+
+        draw() {
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = this.color;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function explode(x, y) {
+        const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const count = 60 + Math.floor(Math.random() * 40);
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle(x, y, color));
+        }
+      }
+
+      // Launch fireworks at intervals
+      let launchCount = 0;
+      const launchInterval = setInterval(() => {
+        const x = 100 + Math.random() * (canvas.width - 200);
+        const y = 80 + Math.random() * (canvas.height * 0.4);
+        explode(x, y);
+        launchCount++;
+        if (launchCount > 12) clearInterval(launchInterval); // stop after a burst
+      }, 400);
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          particles[i].update();
+          particles[i].draw();
+          if (particles[i].alpha <= 0) particles.splice(i, 1);
+        }
+        ctx.globalAlpha = 1;
+        if (particles.length > 0 || launchCount <= 12) {
+          requestAnimationFrame(animate);
+        }
+      }
+      animate();
     }
   </script>
 </body>
