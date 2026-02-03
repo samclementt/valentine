@@ -16,7 +16,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      padding-top: 12vh;
       background: linear-gradient(135deg, #fff0f3, #ffe0e6);
       font-family: 'Georgia', serif;
       overflow: hidden;
@@ -57,13 +58,14 @@
     #yes-btn {
       display: block;
       margin: 0 auto 2rem;
-      padding: 1.2rem 3.5rem;
-      font-size: 2rem;
+      width: 180px;
+      height: 180px;
+      font-size: 2.5rem;
       font-family: 'Georgia', serif;
       background: linear-gradient(135deg, #ff4d6d, #ff6b8a);
       color: white;
       border: none;
-      border-radius: 50px;
+      border-radius: 50%;
       cursor: pointer;
       box-shadow: 0 4px 20px rgba(255, 77, 109, 0.4);
       transition: transform 0.2s, box-shadow 0.2s;
@@ -81,20 +83,22 @@
     /* No button */
     #no-btn {
       position: fixed;
-      padding: 0.5rem 1.2rem;
-      font-size: 0.85rem;
+      width: 100px;
+      height: 100px;
+      font-size: 1.4rem;
       font-family: 'Georgia', serif;
-      background: #f0f0f0;
-      color: #999;
-      border: 1px solid #ddd;
-      border-radius: 50px;
+      background: linear-gradient(135deg, #ffb3c1, #ff9aaf);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
       cursor: pointer;
+      box-shadow: 0 3px 12px rgba(255, 154, 175, 0.4);
       transition: background 0.2s;
       z-index: 1;
     }
 
     #no-btn:hover {
-      background: #e8e8e8;
+      background: linear-gradient(135deg, #ffa0b5, #ff85a0);
     }
 
     /* Yes screen (hidden initially) */
